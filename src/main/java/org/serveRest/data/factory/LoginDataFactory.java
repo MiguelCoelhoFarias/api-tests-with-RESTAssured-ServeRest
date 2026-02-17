@@ -9,7 +9,6 @@ public class LoginDataFactory {
 
     static Faker faker = new Faker();
     static DataEnv data = new DataEnv();
-    static LoginClient loginClient = new LoginClient();
 
     public static LoginRequest userDefault() {
         LoginRequest loginRequest = new LoginRequest();

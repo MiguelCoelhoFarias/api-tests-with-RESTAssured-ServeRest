@@ -12,7 +12,6 @@ public class LoginRequest {
     private String password;
 }
 
-
 /*
 * porque estou fazendo isso:
 * essa classe serve para o que vou enviar na requisicao como objeto.
