@@ -24,4 +24,6 @@ public abstract class BaseClient {
     * estou setando as configs base de conexao passando minha base uri para contectar com o container docker local
     * alterando as configuracoes para o restAssure e passando config de log quando o teste falhar!
     *  */
+
+
 }
