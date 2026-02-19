@@ -21,7 +21,7 @@ public class CreateUserTest {
                 .statusCode(201)
                 .body("message", equalTo("Cadastro realizado com sucesso"))
                 .body("_id", notNullValue())
-                .log().all()
+                .time(lessThan(3000L))
                 .extract().response();
 
         ;
@@ -29,7 +29,7 @@ public class CreateUserTest {
     }
 
     @Test
-    public void testCreateUservalidateSchema() {
+    public void testCreateUserValidateSchema() {
         UserRequest userRequest = UserDataFactory.newUserAdminValid();
         Response response = userClient.postUsers(userRequest)
                 .then()
@@ -42,6 +42,32 @@ public class CreateUserTest {
     @Test
     public void testFailToTryCreateUserWithNoName() {
         UserRequest userRequest = UserDataFactory.userWithNoName();
-
+        userClient.postUsers(userRequest)
+                .then()
+                .statusCode(400)
+                .body("nome", equalTo("nome deve ser uma string"))
+                ;
     }
+
+    @Test
+    public void testFailToTryCreateUserWithNoEmail() {
+        UserRequest userRequest = UserDataFactory.userWithNoEmail();
+        userClient.postUsers(userRequest)
+                .then()
+                .statusCode(400)
+                .body("email", equalTo("email deve ser uma string"))
+        ;
+    }
+
+    @Test
+    public void testFailToTryCreateUserWithNoPassword() {
+        UserRequest userRequest = UserDataFactory.userWithNoPassword();
+        userClient.postUsers(userRequest)
+                .then()
+                .statusCode(400)
+                .body("password", equalTo("password deve ser uma string"))
+        ;
+    }
+
+
 }
