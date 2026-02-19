@@ -90,7 +90,11 @@ public class UserDataFactory {
         userResponse.setPassword(userRequest.getPassword());
         userResponse.setEmail(userRequest.getEmail());
         userResponse.setAdministrador(userRequest.getAdministrador());
-
         return userResponse;
+    }
+
+    public static String fakeIdUser() {
+        String fakeDataUser;
+        return fakeDataUser = faker.internet().uuid();
     }
 }

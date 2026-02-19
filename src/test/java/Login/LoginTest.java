@@ -1,3 +1,5 @@
+package Login;
+
 import org.junit.jupiter.api.Test;
 import org.serveRest.client.LoginClient;
 import org.serveRest.data.factory.LoginDataFactory;
@@ -23,12 +25,12 @@ public class LoginTest {
     }
 
     @Test
-    public void testSchemaLoginValidation() {
+    public void testSchemaLoginSchemaValidation() {
         loginRequest = LoginDataFactory.userDefault();
         loginClient.login(loginRequest)
                 .then()
                 .statusCode(200)
-                .body(matchesJsonSchemaInClasspath("schemas/login_user.json"))
+                .body(matchesJsonSchemaInClasspath("schemas/login/login_user.json"))
                 ;
     }
 
@@ -45,7 +47,7 @@ public class LoginTest {
     }
 
     @Test
-    public void testLoginWithWrongPassword() {
+    public void testFailLoginWithWrongPassword() {
         loginRequest = LoginDataFactory.userWithWrongPassword();
         loginClient.login(loginRequest)
                 .then()
@@ -57,7 +59,7 @@ public class LoginTest {
     }
 
     @Test
-    public void testLoginNotSendEmail() {
+    public void testFailLoginNotSendEmail() {
         loginRequest = LoginDataFactory.userWithNullEmail();
         loginClient.login(loginRequest)
                 .then()
@@ -68,7 +70,7 @@ public class LoginTest {
     }
 
     @Test
-    public void testLoginNotSendPassword() {
+    public void testFailLoginNotSendPassword() {
         loginRequest = LoginDataFactory.userWithNullPassword();
         loginClient.login(loginRequest)
                 .then()
