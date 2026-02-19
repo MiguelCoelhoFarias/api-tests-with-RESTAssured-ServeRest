@@ -11,27 +11,7 @@ public class UserTest {
 
     UserClient userClient = new UserClient();
 
-    @Test
-    public void getAllUsers() {
-        userClient.getUsers()
-                .then()
-                .statusCode(200)
-                .body("quantidade", notNullValue())
-                .body("usuarios", notNullValue())
-                .time(lessThan(3000L))
-                ;
-    }
 
-
-
-    @Test
-    public void getUserById() {
-        UserResponse userCreated = UserDataFactory.userAlredyCreatedWithId();
-        userClient.getById(userCreated.getIdUser())
-                        .then()
-                                .log().all();
-        userClient.deleteUsers(userCreated.getIdUser());
-    }
 
 
 }

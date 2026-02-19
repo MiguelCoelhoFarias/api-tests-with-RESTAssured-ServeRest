@@ -2,6 +2,7 @@ package org.serveRest.client;
 
 import io.restassured.response.Response;
 import org.serveRest.model.UserRequest;
+import org.serveRest.model.UserResponse;
 
 import static io.restassured.RestAssured.*;
 
@@ -40,12 +41,12 @@ public class UserClient extends BaseClient {
     }
 
 
-    public Response putUsers(UserRequest userRequest, String userId) {
+    public Response updateUser(UserRequest user, String userId) {
         return
                 given()
                         .spec(super.set())
                         .pathParams("_id", userId)
-                        .body(userRequest)
+                        .body(user)
                         .when()
                         .put(USERWITHID)
                 ;

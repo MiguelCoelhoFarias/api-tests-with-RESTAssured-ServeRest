@@ -95,6 +95,6 @@ public class UserDataFactory {
 
     public static String fakeIdUser() {
         String fakeDataUser;
-        return fakeDataUser = faker.internet().uuid();
+        return fakeDataUser = faker.bothify("################", true);
     }
 }
